@@ -8,9 +8,22 @@ import type { Cart } from '../types';
 export function AppLayout() {
   const [q, setQ] = useState('');
   const [cart, setCart] = useState<Cart>({ items: [] });
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window === 'undefined') return 'dark';
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  });
   const navigate = useNavigate();
 
   useEffect(() => { api.getCart().then(r => r.data && setCart(r.data)); }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('theme', theme); } catch { /* ignore persist errors */ }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
 
   const onSearch = (e: React.FormEvent) => { e.preventDefault(); navigate(`/catalog?q=${encodeURIComponent(q)}`); };
 
@@ -26,11 +39,14 @@ export function AppLayout() {
           <form onSubmit={onSearch} style={{ flex: 1, minWidth: 220 }}>
             <Input placeholder="Search products..." value={q} onChange={e => setQ(e.target.value)} />
           </form>
-          <nav className="nav">
+          <nav className="nav" style={{ alignItems: 'center' }}>
             <NavLink to="/catalog">Catalog</NavLink>
             <NavLink to="/orders">Orders</NavLink>
             <NavLink to="/profile">Profile</NavLink>
             <NavLink to="/cart">Cart ({cartCount})</NavLink>
+            <Button variant="ghost" onClick={toggleTheme} aria-label="Toggle theme" title="Toggle theme">
+              {theme === 'dark' ? 'Light' : 'Dark'}
+            </Button>
           </nav>
         </div>
       </header>
