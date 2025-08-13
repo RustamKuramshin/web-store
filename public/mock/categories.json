@@ -1,0 +1,5 @@
+[
+  { "id": "c_audio", "name": "Audio", "slug": "audio" },
+  { "id": "c_fashion", "name": "Fashion", "slug": "fashion" },
+  { "id": "c_wearables", "name": "Wearables", "slug": "wearables" }
+]

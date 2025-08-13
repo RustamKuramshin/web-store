@@ -1,0 +1,60 @@
+[
+  {
+    "id": "p1",
+    "title": "Neon Headphones X1",
+    "description": "Vibrant over-ear headphones with spatial audio and 40h battery.",
+    "price": 129.99,
+    "currency": "USD",
+    "images": ["https://images.unsplash.com/photo-1518443871888-05f7976b1f2a?q=80&w=1200&auto=format&fit=crop"],
+    "rating": 4.6,
+    "reviewsCount": 312,
+    "categories": ["c_audio"],
+    "brand": "SonicFlow",
+    "tags": ["audio", "wireless"],
+    "stock": 18,
+    "badge": "HOT"
+  },
+  {
+    "id": "p2",
+    "title": "Holographic Sneakers Vibe",
+    "description": "Lightweight sneakers with iridescent finish for the bold.",
+    "price": 89.5,
+    "currency": "USD",
+    "images": ["https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1200&auto=format&fit=crop"],
+    "rating": 4.3,
+    "reviewsCount": 120,
+    "categories": ["c_fashion"],
+    "brand": "NeonStep",
+    "tags": ["shoes", "fashion"],
+    "stock": 42
+  },
+  {
+    "id": "p3",
+    "title": "Glowy Smartwatch S",
+    "description": "AMOLED smartwatch with vibrant UI and 7-day battery.",
+    "price": 199.0,
+    "currency": "USD",
+    "images": ["https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?q=80&w=1200&auto=format&fit=crop"],
+    "rating": 4.7,
+    "reviewsCount": 870,
+    "categories": ["c_wearables", "c_audio"],
+    "brand": "Pulse",
+    "tags": ["wearable"],
+    "stock": 25,
+    "badge": "NEW"
+  },
+  {
+    "id": "p4",
+    "title": "Street Jacket Aurora",
+    "description": "Windproof jacket with reflective gradients.",
+    "price": 149.0,
+    "currency": "USD",
+    "images": ["https://images.unsplash.com/photo-1548883354-aa46c0ce6148?q=80&w=1200&auto=format&fit=crop"],
+    "rating": 4.5,
+    "reviewsCount": 233,
+    "categories": ["c_fashion"],
+    "brand": "CityGlow",
+    "tags": ["jacket"],
+    "stock": 12
+  }
+]
